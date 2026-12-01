@@ -1,54 +1,19 @@
 import { useEffect, useState } from 'react'
+import { Link, useLocation } from 'react-router-dom'
 import logoDark from '../assets/img/logo.png'
 import logoLight from '../assets/img/logo2.png'
 
 const links = [
-  ['Home', '#home'],
-  ['Projects', '#projects'],
-  ['About', '#about'],
-  ['Services', '#services'],
-  ['Contact', '#contact'],
+  ['Home', '/'],
+  ['Projects', '/projects'],
+  ['Studio', '/studio'],
+  ['Services', '/services'],
+  ['Contact', '/contact'],
 ]
 
 function Navigation() {
   const [isOpen, setIsOpen] = useState(false)
-  const [activeHref, setActiveHref] = useState('#home')
-
-  useEffect(() => {
-    const sections = links
-      .map(([, href]) => ({ href, element: document.querySelector(href) }))
-      .filter(({ element }) => element)
-    let frameId = 0
-
-    const updateActiveLink = () => {
-      if (frameId) cancelAnimationFrame(frameId)
-      frameId = requestAnimationFrame(() => {
-        frameId = 0
-        const activationLine = window.innerHeight * 0.45
-        const currentSection = sections.reduce((closest, section) => {
-          const bounds = section.element.getBoundingClientRect()
-          const distance = bounds.top > activationLine
-            ? bounds.top - activationLine
-            : bounds.bottom < activationLine
-              ? activationLine - bounds.bottom
-              : 0
-          return distance < closest.distance ? { ...section, distance } : closest
-        }, { distance: Infinity })
-
-        if (currentSection.href) setActiveHref(currentSection.href)
-      })
-    }
-
-    window.addEventListener('scroll', updateActiveLink, { passive: true })
-    window.addEventListener('resize', updateActiveLink)
-    updateActiveLink()
-
-    return () => {
-      cancelAnimationFrame(frameId)
-      window.removeEventListener('scroll', updateActiveLink)
-      window.removeEventListener('resize', updateActiveLink)
-    }
-  }, [])
+  const { pathname } = useLocation()
 
   useEffect(() => {
     if (!isOpen) return undefined
@@ -71,19 +36,16 @@ function Navigation() {
   return (
     <header className={`site-header${isOpen ? ' menu-open' : ''}`}>
       <nav className="nav-shell mx-auto flex w-full max-w-[1440px]" aria-label="Main navigation">
-        <a
+        <Link
           className="brand"
-          href="#home"
+          to="/"
           aria-label="Liminal Spaces home"
-          onClick={() => {
-            setActiveHref('#home')
-            closeMenu()
-          }}
+          onClick={closeMenu}
         >
           <img className="brand-logo brand-logo-light" src={logoLight} alt="" />
           <img className="brand-logo brand-logo-dark" src={logoDark} alt="" />
           <span className="sr-only">Liminal Spaces</span>
-        </a>
+        </Link>
 
         <button
           className={`menu-toggle${isOpen ? ' is-open' : ''}`}
@@ -100,30 +62,24 @@ function Navigation() {
         <div id="primary-navigation" className={`nav-content${isOpen ? ' is-open' : ''}`}>
           <div className="nav-links">
             {links.map(([label, href]) => (
-              <a
-                aria-current={activeHref === href ? 'location' : undefined}
-                className={activeHref === href ? 'is-active' : undefined}
+              <Link
+                aria-current={pathname === href || (href !== '/' && pathname.startsWith(`${href}/`)) ? 'page' : undefined}
+                className={pathname === href || (href !== '/' && pathname.startsWith(`${href}/`)) ? 'is-active' : undefined}
                 key={href}
-                href={href}
-                onClick={() => {
-                  setActiveHref(href)
-                  closeMenu()
-                }}
+                to={href}
+                onClick={closeMenu}
               >
                 {label}
-              </a>
+              </Link>
             ))}
           </div>
-          <a
+          <Link
             className="nav-cta"
-            href="#contact"
-            onClick={() => {
-              setActiveHref('#contact')
-              closeMenu()
-            }}
+            to="/contact"
+            onClick={closeMenu}
           >
             Let&apos;s Talk <span aria-hidden="true">↗</span>
-          </a>
+          </Link>
         </div>
       </nav>
     </header>

@@ -1,24 +1,9 @@
 import { useRef, useState } from 'react'
-import balcony from '../assets/img/balcony.png'
-import bedroom from '../assets/img/bedroom.png'
-import diningHall from '../assets/img/dining_hall.png'
-import home from '../assets/img/home.png'
-import homeTwo from '../assets/img/home2.jpg'
-import homeThree from '../assets/img/home3.jpg'
-import livingRoomTour from '../assets/hero/home_tour_000.jpg'
-
-const spaces = [
-  { name: 'Living room', category: 'Interiors', number: '01', image: livingRoomTour },
-  { name: 'Kitchen & dining', category: 'Interiors', number: '02', image: diningHall },
-  { name: 'Bedroom', category: 'Interiors', number: '03', image: bedroom },
-  { name: 'Balcony', category: 'Interiors', number: '04', image: balcony },
-  { name: 'Residence', category: 'Architecture', number: '05', image: home },
-  { name: 'Garden residence', category: 'Architecture', number: '06', image: homeTwo },
-  { name: 'Modern villa', category: 'Architecture', number: '07', image: homeThree },
-]
+import { Link } from 'react-router-dom'
+import { spaces } from '../data/siteContent.js'
 
 function Gallery() {
-  const [activeIndex, setActiveIndex] = useState(0)
+  const [activeIndex, setActiveIndex] = useState(null)
   const galleryRef = useRef(null)
 
   const scrollGallery = (direction) => {
@@ -49,31 +34,59 @@ function Gallery() {
           tabIndex={0}
         >
           {spaces.map((space, index) => (
-            <button
+            <article
               className={`space-card${activeIndex === index ? ' is-active' : ''}`}
               key={space.number}
-              type="button"
-              aria-label={`View ${space.name}`}
-              aria-pressed={activeIndex === index}
-              onMouseEnter={() => setActiveIndex(index)}
-              onFocus={() => setActiveIndex(index)}
-              onClick={() => setActiveIndex(index)}
-              onTouchStart={() => setActiveIndex(index)}
+              onPointerEnter={(event) => {
+                if (event.pointerType === 'mouse' || event.pointerType === 'pen') setActiveIndex(index)
+              }}
+              onPointerLeave={(event) => {
+                if (event.pointerType === 'mouse' || event.pointerType === 'pen') {
+                  setActiveIndex((current) => current === index ? null : current)
+                }
+              }}
+              onFocus={(event) => {
+                if (event.target.matches(':focus-visible')) setActiveIndex(index)
+              }}
+              onBlur={(event) => {
+                if (!event.currentTarget.contains(event.relatedTarget)) {
+                  setActiveIndex((current) => current === index ? null : current)
+                }
+              }}
             >
-              <img src={space.image} alt="" loading="lazy" />
-              <span className="image-curtain" aria-hidden="true" />
-              <span className="space-shade" />
-              <span className="space-number">{space.number}</span>
-              <span className="space-label">
-                <span className="space-category">Liminal Spaces · {space.category}</span>
-                <span className="space-name">{space.name}</span>
-              </span>
-              <span className="space-arrow" aria-hidden="true">↗</span>
-            </button>
+              <button
+                className="space-card-expand"
+                type="button"
+                aria-label={`Expand ${space.name}`}
+                aria-pressed={activeIndex === index}
+                onClick={(event) => {
+                  if (event.nativeEvent.pointerType === 'touch') {
+                    setActiveIndex((current) => current === index ? null : index)
+                  } else {
+                    setActiveIndex(index)
+                  }
+                }}
+              >
+                <img src={space.image} alt="" loading="lazy" />
+                <span className="image-curtain" aria-hidden="true" />
+                <span className="space-shade" />
+                <span className="space-number">{space.number}</span>
+                <span className="space-label">
+                  <span className="space-category">Liminal Spaces · {space.category}</span>
+                  <span className="space-name">{space.name}</span>
+                </span>
+              </button>
+              <Link className="space-arrow" to={`/spaces/${space.slug}`} aria-label={`Explore ${space.name}`}>
+                <span aria-hidden="true">↗</span>
+              </Link>
+            </article>
           ))}
         </div>
         <div className="gallery-footer">
           <p className="gallery-hint">Swipe or use the arrows to explore more spaces</p>
+          <Link className="underlined-link gallery-all-link" to="/spaces">
+            View all spaces <span aria-hidden="true">↗</span>
+          </Link>
           <div className="gallery-controls" aria-label="Gallery controls">
             <button type="button" aria-label="Scroll gallery left" onClick={() => scrollGallery(-1)}>←</button>
             <button type="button" aria-label="Scroll gallery right" onClick={() => scrollGallery(1)}>→</button>

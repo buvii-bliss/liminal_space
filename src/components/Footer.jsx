@@ -1,10 +1,11 @@
 import logo from '../assets/img/logo2.png'
+import { Link } from 'react-router-dom'
 
 const footerLinks = [
-  ['Projects', '#projects'],
-  ['About', '#about'],
-  ['Services', '#services'],
-  ['Contact', '#contact'],
+  ['Projects', '/projects'],
+  ['Studio', '/studio'],
+  ['Services', '/services'],
+  ['Contact', '/contact'],
 ]
 
 function Footer() {
@@ -13,15 +14,15 @@ function Footer() {
       <div className="section-container">
         <div className="footer-main">
           <div className="footer-brand">
-            <a href="#home" aria-label="Liminal Spaces home">
+            <Link to="/" aria-label="Liminal Spaces home">
               <img src={logo} alt="Liminal Spaces — Design, Plan, Transform" loading="lazy" />
-            </a>
+            </Link>
             <p>Designing spaces that feel like they have always belonged.</p>
           </div>
 
           <div className="footer-column">
             <h2>Explore</h2>
-            {footerLinks.map(([label, href]) => <a href={href} key={href}>{label}</a>)}
+            {footerLinks.map(([label, to]) => <Link to={to} key={to}>{label}</Link>)}
           </div>
 
           <div className="footer-column">
@@ -41,7 +42,7 @@ function Footer() {
         <div className="footer-bottom">
           <span>© {new Date().getFullYear()} Liminal Spaces Studio</span>
           <span>Designed with intention, in Kanniyakumari.</span>
-          <a href="#home">Back to top ↑</a>
+          <Link to="/">Back to top ↑</Link>
         </div>
       </div>
     </footer>

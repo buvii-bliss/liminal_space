@@ -1,26 +1,8 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import balcony from '../assets/img/balcony.png'
-import bedroom from '../assets/img/bedroom.png'
-import diningHall from '../assets/img/dining_hall.png'
-import home from '../assets/img/home.png'
-import homeTwo from '../assets/img/home2.jpg'
 import studio from '../assets/hero/building_000.jpg'
 import homeTourInterior from '../assets/hero/home_tour_001.jpg'
-
-export const projects = [
-  { number: '01', slug: 'courtyard-house', name: 'The Courtyard House', type: 'Private residence', location: 'Pune, Maharashtra', image: home, className: 'project-tall', description: 'A light-filled family home organized around a quiet courtyard, where native planting and filtered daylight become part of everyday life.' },
-  { number: '02', slug: 'quiet-retreat', name: 'A Quiet Retreat', type: 'Interior architecture', location: 'Bengaluru, Karnataka', image: bedroom, className: 'project-wide', description: 'A restful urban home shaped by tactile finishes, warm timber, and a measured palette that makes room for calm.' },
-  { number: '03', slug: 'open-house', name: 'The Open House', type: 'Residential architecture', location: 'Mumbai, Maharashtra', image: balcony, className: 'project-wide', description: 'A contemporary residence that softens the boundary between inside and out with generous openings and layered terraces.' },
-  { number: '04', slug: 'gather-and-dine', name: 'Gather & Dine', type: 'Interior design', location: 'Hyderabad, Telangana', image: diningHall, className: 'project-tall', description: 'A welcoming dining interior built around natural stone, considered lighting, and the pleasure of gathering together.' },
-]
-
-export const services = [
-  { number: '01', slug: 'architectural-design', title: 'Architectural design', description: 'Places shaped around how you live, work, and connect.', image: homeTwo },
-  { number: '02', slug: 'interior-design', title: 'Interior design', description: 'Material-led interiors with a quiet sense of character.', image: diningHall },
-  { number: '03', slug: '3d-visualization', title: '3D visualization', description: 'A clear, immersive view of your space before it is built.', image: home },
-  { number: '04', slug: 'planning-consultation', title: 'Planning & consultation', description: 'A considered first step, from feasibility to finish.', image: balcony },
-]
+import { projects, services } from '../data/siteContent.js'
 
 const process = [
   ['01', 'Discover', 'We begin by listening — understanding your vision, needs, and way of life.'],
@@ -76,10 +58,34 @@ export function AboutSection() {
   )
 }
 
+export function PracticeMarquee() {
+  const disciplines = ['Architecture', 'Residential', 'Cultural', 'Hospitality', 'Workplace', 'Landscape']
+
+  return (
+    <section className="practice-marquee mt-4" aria-label="Our design disciplines">
+      <div className="practice-marquee-track" aria-hidden="true">
+        {[0, 1].map((group) => (
+          <div className="practice-marquee-group" key={group}>
+            {disciplines.map((discipline) => (
+              <span className="practice-marquee-item" key={`${group}-${discipline}`}>
+                {discipline}
+                <span className="practice-marquee-star">✦</span>
+              </span>
+            ))}
+          </div>
+        ))}
+      </div>
+      <span className="sr-only">
+        Our practice spans architecture, residential, cultural, hospitality, workplace, and landscape design.
+      </span>
+    </section>
+  )
+}
+
 export function ProjectsSection() {
   return (
     <section className="projects-section section-pad" id="projects">
-      <div className="section-container">
+      <div className="section-container projects-container">
         <div className="projects-heading-row">
           <SectionHeading
             eyebrow="A selection of our work"
@@ -317,4 +323,64 @@ export function TestimonialsSection() {
             </label>
             <div className="review-submit-row">
               <button className="button button-dark" type="submit">
-                Add you
+                Add your review <span aria-hidden="true">↗</span>
+              </button>
+              <p className="review-notice">Preview only: reviews are not sent to a server.</p>
+            </div>
+            <p className="review-status" aria-live="polite" role="status">{status}</p>
+          </form>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+export function ContactSection() {
+  const handleSubmit = (event) => {
+    event.preventDefault()
+
+    const formData = new FormData(event.currentTarget)
+    const name = String(formData.get('name')).trim()
+    const email = String(formData.get('email')).trim()
+    const projectType = String(formData.get('projectType')).trim()
+    const subject = `Project enquiry from ${name}`
+    const body = [`Name: ${name}`, `Email: ${email}`, `Project type: ${projectType}`].join('\n')
+
+    window.location.href = `mailto:hello@liminalspaces.in?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
+  }
+
+  return (
+    <section className="contact-section" id="contact" aria-labelledby="contact-title">
+      <img src={homeTourInterior} alt="" loading="lazy" />
+      <span className="image-curtain" aria-hidden="true" />
+      <div className="contact-overlay" />
+      <div className="contact-content" data-aos="fade-up">
+        <p className="eyebrow">Have a site in mind?</p>
+        <h2 id="contact-title">Let&apos;s build<br />something <em>lasting.</em></h2>
+        <form className="contact-form" onSubmit={handleSubmit}>
+          <label className="contact-field">
+            <span className="sr-only">Your name</span>
+            <input autoComplete="name" name="name" placeholder="Your name" required />
+          </label>
+          <label className="contact-field">
+            <span className="sr-only">Email address</span>
+            <input autoComplete="email" name="email" placeholder="Email address" required type="email" />
+          </label>
+          <label className="contact-field">
+            <span className="sr-only">Project type</span>
+            <select defaultValue="" name="projectType" required>
+              <option disabled value="">Project type</option>
+              <option value="Architecture">Architecture</option>
+              <option value="Interior design">Interior design</option>
+              <option value="Landscape">Landscape</option>
+              <option value="Other">Other</option>
+            </select>
+          </label>
+          <button className="contact-submit" type="submit">
+            Send enquiry <span aria-hidden="true">↗</span>
+          </button>
+        </form>
+      </div>
+    </section>
+  )
+}

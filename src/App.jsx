@@ -1,4 +1,5 @@
 import { useEffect } from 'react'
+import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import AOS from 'aos'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
@@ -9,6 +10,7 @@ import Hero from './components/Hero.jsx'
 import Gallery from './components/Gallery.jsx'
 import {
   AboutSection,
+  PracticeMarquee,
   ProjectsSection,
   ServicesSection,
   PhilosophySection,
@@ -17,10 +19,36 @@ import {
   ContactSection,
 } from './components/ContentSections.jsx'
 import Footer from './components/Footer.jsx'
+import {
+  ContentIndex,
+  ProjectDetailPage,
+  ServiceDetailPage,
+  SpaceDetailPage,
+  StudioPage,
+} from './pages/ContentPages.jsx'
 
 gsap.registerPlugin(ScrollTrigger)
 
-function App() {
+function HomePage() {
+  return (
+    <main>
+      <Hero />
+      <AboutSection />
+      <PracticeMarquee />
+      <ProjectsSection />
+      <Gallery />
+      <ServicesSection />
+      <PhilosophySection />
+      <ProcessSection />
+      <TestimonialsSection />
+      <ContactSection />
+    </main>
+  )
+}
+
+function Site() {
+  const { pathname } = useLocation()
+
   useEffect(() => {
     AOS.init({
       duration: 850,
@@ -30,6 +58,11 @@ function App() {
       disable: () => window.matchMedia('(prefers-reduced-motion: reduce)').matches,
     })
   }, [])
+
+  useEffect(() => {
+    window.scrollTo(0, 0)
+    AOS.refreshHard()
+  }, [pathname])
 
   useEffect(() => {
     const media = gsap.matchMedia()
@@ -43,7 +76,7 @@ function App() {
         const projectImage = image.closest('.project-image')
         const restingScale = galleryCard ? 1.04 : projectImage ? 1.035 : 1.075
         const trigger = image.closest(
-          '.about-image-wrap, .project-image, .space-card, .philosophy-section, .contact-section',
+          '.about-image-wrap, .project-image, .space-card, .philosophy-section, .contact-section, .page-intro-image, .content-index-image, .page-cta',
         ) || image
 
         gsap.fromTo(
@@ -65,7 +98,7 @@ function App() {
         )
 
         const hoverTarget = image.closest(
-          '.project-card, .space-card, .about-image-wrap, .philosophy-section, .contact-section',
+          '.project-card, .space-card, .about-image-wrap, .philosophy-section, .contact-section, .page-intro-image, .content-index-card, .page-cta',
         )
         if (hoverTarget) {
           const onPointerEnter = () => gsap.to(image, { scale: 1.09, duration: 0.85, ease: 'power3.out' })
@@ -86,24 +119,34 @@ function App() {
     })
 
     return () => media.revert()
-  }, [])
+  }, [pathname])
 
   return (
     <>
       <Navigation />
-      <main>
-        <Hero />
-        <AboutSection />
-        <ProjectsSection />
-        <Gallery />
-        <ServicesSection />
-        <PhilosophySection />
-        <ProcessSection />
-        <TestimonialsSection />
-        <ContactSection />
-      </main>
+      <Routes>
+        <Route path="/" element={<HomePage />} />
+        <Route path="/projects" element={<ContentIndex kind="projects" />} />
+        <Route path="/projects/:slug" element={<ProjectDetailPage />} />
+        <Route path="/services" element={<ContentIndex kind="services" />} />
+        <Route path="/services/:slug" element={<ServiceDetailPage />} />
+        <Route path="/spaces" element={<ContentIndex kind="spaces" />} />
+        <Route path="/spaces/:slug" element={<SpaceDetailPage />} />
+        <Route path="/studio" element={<StudioPage kind="studio" />} />
+        <Route path="/process" element={<StudioPage kind="process" />} />
+        <Route path="/contact" element={<StudioPage kind="contact" />} />
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
       <Footer />
     </>
+  )
+}
+
+function App() {
+  return (
+    <BrowserRouter>
+      <Site />
+    </BrowserRouter>
   )
 }
 
