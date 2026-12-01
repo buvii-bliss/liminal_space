@@ -484,7 +484,7 @@ h1 em {
   color: #e4d7c7;
   font-size: 0.68em;
   letter-spacing: -0.065em;
-  line-height: 1.2;
+  line-height: 1.5;
   white-space: nowrap;
 }
 
@@ -2066,6 +2066,7 @@ h1 em {
 
   .hero h1 em {
     font-size: 0.55em;
+    line-height: 1.25;
   }
 
   .hero-description {
