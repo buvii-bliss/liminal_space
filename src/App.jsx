@@ -97,6 +97,24 @@ function Site() {
           },
         )
 
+        if (image.closest('.project-card, .content-index-grid--projects')) {
+          gsap.fromTo(
+            image,
+            { clipPath: 'inset(100% 0 0 0)' },
+            {
+              clipPath: 'inset(0% 0 0 0)',
+              ease: 'none',
+              scrollTrigger: {
+                trigger,
+                start: 'top 90%',
+                end: 'top 55%',
+                scrub: 0.7,
+                invalidateOnRefresh: true,
+              },
+            },
+          )
+        }
+
         const hoverTarget = image.closest(
           '.project-card, .space-card, .about-image-wrap, .philosophy-section, .contact-section, .page-intro-image, .content-index-card, .page-cta',
         )
