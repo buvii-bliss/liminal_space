@@ -25,6 +25,7 @@ import {
   ServiceDetailPage,
   SpaceDetailPage,
   StudioPage,
+  TeamPage,
 } from './pages/ContentPages.jsx'
 
 gsap.registerPlugin(ScrollTrigger)
@@ -69,45 +70,92 @@ function Site() {
     media.add('(prefers-reduced-motion: no-preference)', () => {
       const photos = gsap.utils.toArray('main img').filter((image) => !image.closest('.hero'))
       const removeHoverListeners = []
+      const galleryMedia = gsap.matchMedia()
+
+      galleryMedia.add('(min-width: 761px)', () => {
+        gsap.utils.toArray('.project-gallery-track').forEach((track) => {
+          gsap.fromTo(
+            track,
+            { x: 32 },
+            {
+              x: -32,
+              ease: 'none',
+              scrollTrigger: {
+                trigger: track.closest('.project-gallery'),
+                start: 'top bottom',
+                end: 'bottom top',
+                scrub: 0.65,
+                invalidateOnRefresh: true,
+              },
+            },
+          )
+        })
+      })
 
       photos.forEach((image) => {
         image.classList.add('gsap-image-reveal')
         const galleryCard = image.closest('.space-card')
-        const projectImage = image.closest('.project-image')
-        const restingScale = galleryCard ? 1.04 : projectImage ? 1.035 : 1.075
+        const revealFrame = image.closest(
+          '.project-image, .content-index-grid--projects .content-index-image, .project-gallery-image',
+        )
+        const isProjectImage = Boolean(revealFrame)
+        const revealDirection = revealFrame?.dataset.revealDirection === 'right' ? 'right' : 'left'
+        const restingScale = isProjectImage ? 1.02 : galleryCard ? 1.04 : 1.075
         const trigger = image.closest(
-          '.about-image-wrap, .project-image, .space-card, .philosophy-section, .contact-section, .page-intro-image, .content-index-image, .page-cta',
+          '.about-image-wrap, .project-image, .space-card, .philosophy-section, .contact-section, .page-intro-image, .content-index-image, .project-gallery-image, .page-cta',
         ) || image
 
-        gsap.fromTo(
-          image,
-          { yPercent: 1.2, scale: restingScale + 0.04, opacity: 0.72 },
-          {
-            yPercent: -1.2,
-            scale: restingScale,
-            opacity: 1,
-            ease: 'none',
-            scrollTrigger: {
-              trigger,
-              start: 'top 90%',
-              end: 'bottom 12%',
-              scrub: 0.7,
-              invalidateOnRefresh: true,
-            },
-          },
-        )
-
-        if (image.closest('.project-card, .content-index-grid--projects')) {
+        if (isProjectImage) {
           gsap.fromTo(
             image,
-            { clipPath: 'inset(100% 0 0 0)' },
             {
-              clipPath: 'inset(0% 0 0 0)',
+              xPercent: revealDirection === 'right' ? 7 : -7,
+              scale: 1.14,
+              opacity: 0.72,
+            },
+            {
+              xPercent: 0,
+              scale: restingScale,
+              opacity: 1,
+              ease: 'none',
+              scrollTrigger: {
+                trigger,
+                start: 'top 94%',
+                end: 'top 54%',
+                scrub: 0.75,
+                invalidateOnRefresh: true,
+              },
+            },
+          )
+          gsap.fromTo(
+            trigger,
+            { scaleY: 0.01, transformOrigin: 'top center' },
+            {
+              scaleY: 1,
+              transformOrigin: 'top center',
+              ease: 'none',
+              scrollTrigger: {
+                trigger,
+                start: 'top 94%',
+                end: 'top 54%',
+                scrub: 0.75,
+                invalidateOnRefresh: true,
+              },
+            },
+          )
+        } else {
+          gsap.fromTo(
+            image,
+            { yPercent: 1.2, scale: restingScale + 0.04, opacity: 0.72 },
+            {
+              yPercent: -1.2,
+              scale: restingScale,
+              opacity: 1,
               ease: 'none',
               scrollTrigger: {
                 trigger,
                 start: 'top 90%',
-                end: 'top 55%',
+                end: 'bottom 12%',
                 scrub: 0.7,
                 invalidateOnRefresh: true,
               },
@@ -116,7 +164,7 @@ function Site() {
         }
 
         const hoverTarget = image.closest(
-          '.project-card, .space-card, .about-image-wrap, .philosophy-section, .contact-section, .page-intro-image, .content-index-card, .page-cta',
+          '.project-card, .space-card, .about-image-wrap, .philosophy-section, .contact-section, .page-intro-image, .content-index-card, .project-gallery-item, .page-cta',
         )
         if (hoverTarget) {
           const onPointerEnter = () => gsap.to(image, { scale: 1.09, duration: 0.85, ease: 'power3.out' })
@@ -131,6 +179,7 @@ function Site() {
       })
 
       return () => {
+        galleryMedia.revert()
         removeHoverListeners.forEach((removeListeners) => removeListeners())
         photos.forEach((image) => image.classList.remove('gsap-image-reveal'))
       }
@@ -146,6 +195,7 @@ function Site() {
         <Route path="/" element={<HomePage />} />
         <Route path="/projects" element={<ContentIndex kind="projects" />} />
         <Route path="/projects/:slug" element={<ProjectDetailPage />} />
+        <Route path="/team" element={<TeamPage />} />
         <Route path="/services" element={<ContentIndex kind="services" />} />
         <Route path="/services/:slug" element={<ServiceDetailPage />} />
         <Route path="/spaces" element={<ContentIndex kind="spaces" />} />

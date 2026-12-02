@@ -12,7 +12,7 @@ function Gallery() {
       behavior: 'smooth',
     })
   }
-
+  
   return (
     <section className="gallery-section section-pad" id="spaces">
       <div className="section-container">

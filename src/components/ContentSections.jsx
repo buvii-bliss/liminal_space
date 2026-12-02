@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import studio from '../assets/hero/building_000.jpg'
 import homeTourInterior from '../assets/hero/home_tour_001.jpg'
-import { projects, services } from '../data/siteContent.js'
+import { featuredProjects, projects, services } from '../data/siteContent.js'
 
 const process = [
   ['01', 'Discover', 'We begin by listening — understanding your vision, needs, and way of life.'],
@@ -92,11 +92,11 @@ export function ProjectsSection() {
             title={<>Selected <em>works.</em></>}
             description="A collection of spaces designed with purpose and precision."
           />
-          <Link className="underlined-link projects-all-link" to="/contact">Start a conversation <span aria-hidden="true">↗</span></Link>
+          <Link className="underlined-link projects-all-link" to="/projects">View all projects <span aria-hidden="true">↗</span></Link>
         </div>
 
         <div className="projects-grid">
-          {projects.map((project, index) => (
+          {featuredProjects.map((project, index) => (
             <Link
               className={`project-card ${project.className} project-card-${index + 1}`}
               to={`/projects/${project.slug}`}
@@ -104,16 +104,16 @@ export function ProjectsSection() {
               data-aos="fade-up"
               data-aos-delay={index % 2 === 1 ? '100' : '0'}
             >
-              <div className="project-image">
+              <div className="project-image" data-reveal-direction={index % 2 === 1 ? 'right' : 'left'}>
                 <img src={project.image} alt={`${project.name} architectural project`} loading="lazy" />
                 <span className="image-curtain" aria-hidden="true" />
                 <span className="project-open" aria-hidden="true">↗</span>
               </div>
               <div className="project-meta">
-                <span className="project-number">{project.number} / 04</span>
+                <span className="project-number">{project.number} / {String(projects.length).padStart(2, '0')}</span>
                 <div>
                   <h3>{project.name}</h3>
-                  <p>{project.type} <span>·</span> {project.location}</p>
+                  <p>{project.type} <span>·</span> {project.year ?? 'Not specified'}</p>
                 </div>
               </div>
             </Link>
@@ -346,7 +346,7 @@ export function ContactSection() {
     const subject = `Project enquiry from ${name}`
     const body = [`Name: ${name}`, `Email: ${email}`, `Project type: ${projectType}`].join('\n')
 
-    window.location.href = `mailto:hello@liminalspaces.in?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
+    window.location.href = `mailto:skda.architects@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
   }
 
   return (

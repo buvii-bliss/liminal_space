@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom'
 const footerLinks = [
   ['Projects', '/projects'],
   ['Studio', '/studio'],
+  ['Team', '/team'],
   ['Services', '/services'],
   ['Contact', '/contact'],
 ]
@@ -26,10 +27,15 @@ function Footer() {
           </div>
 
           <div className="footer-column">
-            <h2>Visit</h2>
-            <p>Kanniyakumari<br />Tamil Nadu, India</p>
-            <a href="mailto:hello@liminalspaces.in">hello@liminalspaces.in</a>
-            <p>Visits by appointment</p>
+            <h2>Bangalore · SKDA Architects</h2>
+            <p className="footer-office-address">
+              No. 33 (271), 3rd Main Road, 1st Cross,<br />
+              Venu Gopal Reddy Layout, Vijaya Bank Layout,<br />
+              near Diana School, behind IIMB,<br />
+              Arekere, Bangalore - 560076
+            </p>
+            <a href="tel:+919845318132">M: +91 984 531 8132</a>
+            <a href="mailto:skda.architects@gmail.com">E: skda.architects@gmail.com</a>
           </div>
 
           <div className="footer-column">
@@ -41,7 +47,7 @@ function Footer() {
         </div>
         <div className="footer-bottom">
           <span>© {new Date().getFullYear()} Liminal Spaces Studio</span>
-          <span>Designed with intention, in Kanniyakumari.</span>
+          <span>Designed with intention, in Bangalore.</span>
           <Link to="/">Back to top ↑</Link>
         </div>
       </div>
