@@ -41,7 +41,7 @@ const collections = {
 
 const studioPages = {
   studio: {
-    eyebrow: 'Liminal Spaces · Bangalore',
+    eyebrow: 'SKDA Architects · Bangalore',
     title: 'A studio for considered living.',
     description: 'We bring architecture, interiors, and landscape into conversation—creating spaces that feel personal, purposeful, and quietly enduring.',
     image: homeTwo,
@@ -295,6 +295,35 @@ function ProjectGallery({ project }) {
   )
 }
 
+function ProjectVideo({ project }) {
+  if (!project.videoId) return null
+
+  return (
+    <>
+      <SectionWave variant="into-sand" />
+      <section className="project-video-section section-pad" aria-labelledby="project-video-title">
+        <div className="project-video-heading" data-aos="fade-up">
+          <p className="eyebrow">On film · Project {project.number}</p>
+          <h2 id="project-video-title">{project.name} <em>in motion.</em></h2>
+          <p>Explore the spaces, details, and atmosphere of this project in the film below.</p>
+        </div>
+        <div className="project-video-frame">
+          <iframe
+            src={`https://www.youtube-nocookie.com/embed/${project.videoId}?rel=0`}
+            title={`${project.name} architecture film`}
+            loading="lazy"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerPolicy="strict-origin-when-cross-origin"
+            allowFullScreen
+          />
+          <span className="project-video-curtain" aria-hidden="true" />
+        </div>
+      </section>
+      <SectionWave variant="out-of-sand" />
+    </>
+  )
+}
+
 function BangaloreOffice() {
   return (
     <section className="bangalore-office section-pad" aria-labelledby="bangalore-office-title">
@@ -415,8 +444,8 @@ function DetailPage({ kind }) {
   const eyebrow = kind === 'project'
     ? `No. ${item.number} · ${item.type} · ${item.year ? `Year ${item.year}` : 'Year not specified'}`
     : kind === 'service'
-      ? 'Liminal Spaces · Design service'
-      : `Liminal Spaces · ${item.category}`
+      ? 'SKDA Architects · Design service'
+      : `SKDA Architects · ${item.category}`
   const title = kind === 'service' ? item.title : item.name
   const storyTitle = kind === 'project'
     ? 'A considered response to place.'
@@ -473,6 +502,7 @@ function DetailPage({ kind }) {
         </div>
       </section>
       {kind === 'project' && <ProjectGallery project={item} />}
+      {kind === 'project' && <ProjectVideo project={item} />}
       {kind === 'service' && item.slug === 'planning-consultation' && <PlanningBlueprintGallery />}
       <section className="detail-next section-pad">
         <Link className="underlined-link" to={collectionPath}>
@@ -503,7 +533,7 @@ export function StudioPage({ kind }) {
       />
       <section className="detail-story section-pad">
         <div className="detail-story-copy">
-          <p className="eyebrow">{kind === 'studio' ? 'Our point of view' : kind === 'process' ? 'The Liminal process' : 'Get in touch'}</p>
+          <p className="eyebrow">{kind === 'studio' ? 'Our point of view' : kind === 'process' ? 'The SKDA process' : 'Get in touch'}</p>
           <h2>{page.storyTitle}</h2>
           <p>{page.story}</p>
         </div>
@@ -527,7 +557,7 @@ export function StudioPage({ kind }) {
             <SectionWave variant="into-dark" />
             <ContactSection />
           </>
-        : <PageCta eyebrow="Liminal Spaces · Bangalore" title="Thoughtful design. Timeless architecture." ctaLabel="Explore selected work" to="/projects" />}
+        : <PageCta eyebrow="SKDA Architects · Bangalore" title="Thoughtful design. Timeless architecture." ctaLabel="Explore selected work" to="/projects" />}
     </main>
   )
 }

@@ -472,12 +472,15 @@ h1 em {
   line-height: 1.04;
 }
 
-.hero-typed-line {
-  display: inline-block;
+.hero-reveal-mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.07em;
 }
 
-.hero-typed-char {
-  display: inline-block;
+.hero-reveal-line {
+  display: block;
+  will-change: transform;
 }
 
 .hero h1 em {
@@ -548,17 +551,6 @@ h1 em {
 @keyframes scroll-pulse {
   0% { transform: translateX(-100%); }
   65%, 100% { transform: translateX(100%); }
-}
-
-@keyframes hero-copy-fade {
-  from {
-    opacity: 0;
-    transform: translateY(14px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
 }
 
 /* About */
@@ -1685,6 +1677,10 @@ h1 em {
     animation: none !important;
   }
 
+  .project-video-curtain {
+    transform: scaleY(0);
+  }
+
   .about-image-wrap img,
   .project-image img,
   .content-index-image img,
@@ -1824,22 +1820,6 @@ h1 em {
   .brand {
     width: 140px;
     flex-basis: 140px;
-  }
-
-  .hero-copy > * {
-    animation: hero-copy-fade 800ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
-  }
-
-  .hero-copy > *:nth-child(2) {
-    animation-delay: 100ms;
-  }
-
-  .hero-copy > *:nth-child(3) {
-    animation-delay: 180ms;
-  }
-
-  .hero-copy > *:nth-child(4) {
-    animation-delay: 260ms;
   }
 
   .about-layout {
@@ -3067,6 +3047,60 @@ h1 em {
   margin-bottom: 0;
 }
 
+.project-video-section {
+  overflow: hidden;
+  background: #f0eee8;
+}
+
+.project-video-heading {
+  width: min(100% - 80px, 900px);
+  margin: 0 auto 34px;
+  text-align: center;
+}
+
+.project-video-heading h2 {
+  margin-bottom: 16px;
+  font-size: clamp(42px, 5.5vw, 72px);
+  line-height: 1.1;
+}
+
+.project-video-heading > p:last-child {
+  max-width: 520px;
+  margin: 0 auto;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.project-video-frame {
+  position: relative;
+  width: min(100% - 80px, 1120px);
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  margin-inline: auto;
+  border-radius: 18px;
+  background: #171715;
+  box-shadow: 0 24px 70px rgba(37, 35, 30, 0.18);
+  transform-origin: top center;
+}
+
+.project-video-frame iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.project-video-curtain {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background: #b99a73;
+  pointer-events: none;
+  transform: scaleY(0);
+  transform-origin: top center;
+}
+
 .bangalore-office {
   background: #f0eee8;
 }
@@ -3402,6 +3436,24 @@ h1 em {
 
   .project-gallery-intro {
     font-size: 11px;
+  }
+
+  .project-video-heading {
+    width: min(100% - 36px, 900px);
+    margin-bottom: 24px;
+  }
+
+  .project-video-heading h2 {
+    font-size: clamp(36px, 9.5vw, 52px);
+  }
+
+  .project-video-heading > p:last-child {
+    font-size: 12px;
+  }
+
+  .project-video-frame {
+    width: calc(100% - 36px);
+    border-radius: 12px;
   }
 
   .project-gallery-viewport {

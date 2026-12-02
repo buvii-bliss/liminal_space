@@ -34,7 +34,7 @@ const projectCatalog = [
     ],
   },
   {
-    assetDir: 'majeshwar_beach_house', name: 'Manjeshwar Beach House', type: 'Residential architecture', year: 2009, area: '2,500 sq ft', configuration: 'G+1',
+    assetDir: 'majeshwar_beach_house', name: 'Manjeshwar Beach House', type: 'Residential architecture', year: 2009, area: '2,500 sq ft', configuration: 'G+1', videoId: 'HeLdyTbnGms',
     description: 'A coastal retreat that pairs an intimate, light-filled courtyard with open views and sea breezes.',
     details: [
       'Set on a quiet beach among casuarina groves in Manjeshwar, 20 km from Mangalore, the house draws inspiration from the owners’ affection for Sri Lankan architecture.',
@@ -59,7 +59,7 @@ const projectCatalog = [
     ],
   },
   {
-    assetDir: 'bgssp', name: 'BGSSAP', type: 'Educational architecture', year: 2018,
+    assetDir: 'bgssp', name: 'BGSSAP', type: 'Educational architecture', year: 2018, videoId: 'zjOvklICUP0',
     description: 'A School of Architecture and Planning expansion organized around a sculptural stair and amphitheatre.',
     details: [
       'The School of Architecture is expressed as abstract sculptural forms with varied materials and textures, rising from a central grand staircase that also serves as an amphitheatre.',
@@ -75,7 +75,7 @@ const projectCatalog = [
     ],
   },
   {
-    assetDir: 'convention_center', name: 'Convention Centre', type: 'Civic and event architecture', year: 2018,
+    assetDir: 'convention_center', name: 'Convention Centre', type: 'Civic and event architecture', year: 2018, videoId: 'E85L51L5SaQ',
     description: 'A multi-activity campus venue brings sport, events, and everyday community life under one roof.',
     details: [
       'The design gives a clear identity to a multi-activity hall on a corner site planned for future campus expansion, establishing an architectural language for later buildings.',
@@ -102,7 +102,7 @@ const projectCatalog = [
     details: ['The Richmond Circle apartment balances the practical needs of urban living with a welcoming interior, bringing the everyday spaces of the home together through a clear, comfortable plan.'],
   },
   {
-    assetDir: 'velencia', name: 'Villa Valencia', type: 'Residential architecture', year: 2017, location: 'Near Mangalore',
+    assetDir: 'velencia', name: 'Villa Valencia', type: 'Residential architecture', year: 2017, location: 'Near Mangalore', videoId: 'anKJvK7wlmw',
     description: 'Open-plan living and cross-ventilation connect this semi-urban home to its garden and water features.',
     details: [
       'Set along a semi-urbanized strip near Mangalore, the house is planned to let space flow between the foyer, living room, and dining area.',
@@ -136,7 +136,7 @@ const projectCatalog = [
     ],
   },
   {
-    assetDir: 'pes_library', name: 'PES Library/Auditorium', type: 'Institutional architecture', year: 2014, area: '150,000 sq ft', configuration: 'G+3',
+    assetDir: 'pes_library', name: 'PES Library/Auditorium', type: 'Institutional architecture', year: 2014, area: '150,000 sq ft', configuration: 'G+3', videoId: 'tYob6AbqKgE',
     description: 'A transparent campus landmark brings a medical library, auditorium, reading rooms, and gathering spaces together.',
     details: [
       'PES sought a building with a strong presence on its 45-acre campus, near the existing hospital and medical college. The 120,000-square-foot building sits between the college and hospital, linked by glass bridges. Its extensive glazing makes interior functions visible and reflects the idea that knowledge should be shared.',
@@ -203,7 +203,7 @@ const projectCatalog = [
     details: ['The Town Ship project looks at the relationship between residential areas, shared amenities, movement, and open space as parts of a coherent community plan.'],
   },
   {
-    assetDir: 'boathouse', name: 'Boat House', type: 'Residential architecture', year: 2014, area: '9,600 sq ft', configuration: 'G+1',
+    assetDir: 'boathouse', name: 'Boat House', type: 'Residential architecture', year: 2014, area: '9,600 sq ft', configuration: 'G+1', videoId: 'RoY3gpefuwo',
     description: 'A boat-inspired roof and generous lawn create a gathering place for a family and its traditions.',
     details: [
       'Named for its boat-shaped roof, the house welcomes a traditional boat at the entrance, honoring an object the doctor clients treasured.',

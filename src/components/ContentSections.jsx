@@ -168,7 +168,7 @@ export function PhilosophySection() {
         <p>Purpose in every line. Balance in every room. Beauty that only deepens with time.</p>
         <Link className="text-link-light" to="/process">How we work <span aria-hidden="true">↗</span></Link>
       </div>
-      <span className="philosophy-side-note">Liminal Spaces · Since 2012</span>
+      <span className="philosophy-side-note">SKDA Architects · Since 2012</span>
     </section>
   )
 }
@@ -224,7 +224,7 @@ export function TestimonialsSection() {
     setReviews((currentReviews) => [{
       id: `local-${Date.now()}`,
       name: trimmedName,
-      project: project.trim() || 'Liminal Spaces',
+      project: project.trim() || 'SKDA Architects',
       review: trimmedReview,
       rating,
     }, ...currentReviews])

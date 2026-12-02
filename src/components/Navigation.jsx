@@ -40,12 +40,12 @@ function Navigation() {
         <Link
           className="brand"
           to="/"
-          aria-label="Liminal Spaces home"
+          aria-label="SKDA Architects home"
           onClick={closeMenu}
         >
           <img className="brand-logo brand-logo-light" src={logoLight} alt="" />
           <img className="brand-logo brand-logo-dark" src={logoDark} alt="" />
-          <span className="sr-only">Liminal Spaces</span>
+          <span className="sr-only">SKDA Architects</span>
         </Link>
 
         <button

@@ -27,6 +27,7 @@ import {
   StudioPage,
   TeamPage,
 } from './pages/ContentPages.jsx'
+import { projects, services, spaces } from './data/siteContent.js'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -63,6 +64,67 @@ function Site() {
   useEffect(() => {
     window.scrollTo(0, 0)
     AOS.refreshHard()
+  }, [pathname])
+
+  useEffect(() => {
+    const [section, slug] = pathname.split('/').filter(Boolean)
+    const collections = { projects, services, spaces }
+    const item = slug ? collections[section]?.find((entry) => entry.slug === slug) : null
+    const pageMetadata = item
+      ? {
+          title: `${item.name || item.title} | SKDA Architects`,
+          description: item.description,
+        }
+      : {
+          '/': {
+            title: 'Architecture & Interior Design in Bangalore | SKDA Architects',
+            description: 'SKDA Architects is a Bangalore architecture and interior design studio creating thoughtful homes, institutional spaces, and places for living.',
+          },
+          '/projects': {
+            title: 'Architecture Projects in Bangalore | SKDA Architects',
+            description: 'Explore residential, institutional, hospitality, and commercial architecture by SKDA Architects in Bangalore and across India.',
+          },
+          '/services': {
+            title: 'Architecture & Interior Design Services | SKDA Architects',
+            description: 'Discover architecture, interior design, visualization, and planning services from SKDA Architects in Bangalore.',
+          },
+          '/spaces': {
+            title: 'Interior Design Portfolio | SKDA Architects',
+            description: 'Explore considered interiors, material details, and residential spaces by SKDA Architects.',
+          },
+          '/studio': {
+            title: 'Bangalore Architecture Studio | SKDA Architects',
+            description: 'Meet SKDA Architects, a Bangalore studio connecting architecture, interiors, and landscape through thoughtful design.',
+          },
+          '/team': {
+            title: 'Our Architecture Team | SKDA Architects, Bangalore',
+            description: 'Meet the SKDA Architects team in Bangalore, bringing care, curiosity, and craft to every project.',
+          },
+          '/process': {
+            title: 'Our Design Process | SKDA Architects',
+            description: 'Learn how SKDA Architects takes projects from discovery and concept through detailed design and realization.',
+          },
+          '/contact': {
+            title: 'Contact SKDA Architects | Bangalore Studio',
+            description: 'Contact SKDA Architects in Arekere, Bangalore to discuss your architecture or interior design project.',
+          },
+        }[pathname] || {
+          title: 'SKDA Architects | Architecture & Interior Design',
+          description: 'Thoughtful architecture and interior design by SKDA Architects in Bangalore, Karnataka, India.',
+        }
+
+    document.title = pageMetadata.title
+    const metaValues = [
+      ['meta[name="description"]', pageMetadata.description],
+      ['meta[property="og:title"]', pageMetadata.title],
+      ['meta[property="og:description"]', pageMetadata.description],
+      ['meta[name="twitter:title"]', pageMetadata.title],
+      ['meta[name="twitter:description"]', pageMetadata.description],
+    ]
+    metaValues.forEach(([selector, content]) => {
+      const meta = document.head.querySelector(selector)
+      if (meta) meta.setAttribute('content', content)
+    })
   }, [pathname])
 
   useEffect(() => {
@@ -176,6 +238,28 @@ function Site() {
             hoverTarget.removeEventListener('pointerleave', onPointerLeave)
           })
         }
+      })
+
+      gsap.utils.toArray('.project-video-frame').forEach((frame) => {
+        const curtain = frame.querySelector('.project-video-curtain')
+        if (!curtain) return
+
+        gsap.fromTo(
+          curtain,
+          { scaleY: 1, transformOrigin: 'top center' },
+          {
+            scaleY: 0,
+            transformOrigin: 'top center',
+            ease: 'none',
+            scrollTrigger: {
+              trigger: frame,
+              start: 'top 88%',
+              end: 'top 38%',
+              scrub: 0.75,
+              invalidateOnRefresh: true,
+            },
+          },
+        )
       })
 
       return () => {

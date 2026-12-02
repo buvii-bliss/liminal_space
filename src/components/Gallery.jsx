@@ -72,7 +72,7 @@ function Gallery() {
                 <span className="space-shade" />
                 <span className="space-number">{space.number}</span>
                 <span className="space-label">
-                  <span className="space-category">Liminal Spaces · {space.category}</span>
+                  <span className="space-category">SKDA Architects · {space.category}</span>
                   <span className="space-name">{space.name}</span>
                 </span>
               </button>

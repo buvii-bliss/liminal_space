@@ -15,8 +15,8 @@ function Footer() {
       <div className="section-container">
         <div className="footer-main">
           <div className="footer-brand">
-            <Link to="/" aria-label="Liminal Spaces home">
-              <img src={logo} alt="Liminal Spaces — Design, Plan, Transform" loading="lazy" />
+            <Link to="/" aria-label="SKDA Architects home">
+              <img src={logo} alt="SKDA Architects — Design, Plan, Transform" loading="lazy" />
             </Link>
             <p>Designing spaces that feel like they have always belonged.</p>
           </div>
@@ -46,7 +46,7 @@ function Footer() {
           </div>
         </div>
         <div className="footer-bottom">
-          <span>© {new Date().getFullYear()} Liminal Spaces Studio</span>
+          <span>© {new Date().getFullYear()} SKDA Architects</span>
           <span>Designed with intention, in Bangalore.</span>
           <Link to="/">Back to top ↑</Link>
         </div>
